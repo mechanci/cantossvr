@@ -28,3 +28,21 @@ events. Entering VR on a real headset still needs a manual check (needs HTTPS or
   `%LOCALAPPDATA%\ms-playwright\chromium_headless_shell-1181\chrome-win\headless_shell.exe`.
 - Tests turn mouse capture off (`pointerLock: false` in the saved settings) so a click throws; one test covers the
   captured-mouse path with a stubbed `requestPointerLock`.
+
+## Deploying
+
+The game is served from the Cloudflare Pages project `threevertex-games` at
+https://games.threevertex.co/cantossvr/. Deploys run from a developer's machine, not from CI:
+
+```
+npx wrangler login   # once per machine
+npm run deploy
+```
+
+`npm run deploy` rebuilds `dist/` (only `index.html`, placed under `/cantossvr/`) and publishes it to production.
+
+Each deploy replaces the whole Pages project. Before adding a second game to games.threevertex.co, put
+both games in one shared `dist/`, or deploying one will remove the other.
+
+The leaderboard and settings are kept in the browser's localStorage, which is separate for each origin.
+Scores from the old github.io address do not carry over.
